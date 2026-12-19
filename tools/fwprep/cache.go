@@ -84,14 +84,14 @@ var codePatches = []codePatch{
 	// (the CPU renderer every server carries); render_update/render_surface take whatever
 	// renderer() returns. (Where the GPU's host runs, ikernel undoes this at load:
 	// kernel/loader.cpp.)
-	//{addr: 0x184301BB4, expect: []uint32{0xD503237F}, words: []uint32{branch(0x184301BB4, 0x1846713D8)}},
+	{addr: 0x184301BB4, expect: []uint32{0xD503237F}, words: []uint32{branch(0x184301BB4, 0x1846713D8)}},
 	// QuartzCore query_displays starts a five-second retry budget before
 	// the first synchronous CASGetDisplays. At boot that call alone took
 	// 30.6 s on a Pixel 6 and returned 0xfb294002 (server not ready).
 	// chronod aborted before its first retry (#1847). Give the existing
 	// retry loop 40 s: add x21, x19, x0, lsl #3 (start + 8 * five seconds).
 	// The retry interval, success path and permanent errors stay the same.
-	//{addr: 0x1843D6800, sum: "8b3b581f56412ca9ec38b6012a149fedef4e60d9e607670a29d4c888a4babdca", words: []uint32{0x8B000E75}},
+	{addr: 0x1843D6800, sum: "8b3b581f56412ca9ec38b6012a149fedef4e60d9e607670a29d4c888a4babdca", words: []uint32{0x8B000E75}},
 	// CAMetalContextCreate() waits 30 s for an IOAcceleratorES service: return NULL at once.
 	{addr: 0x1846BA540, words: []uint32{0xD2800000, 0xD65F03C0}},
 	// PencilKit: +[PKMetalResourceHandler sharedResourceHandlerWithDevice:] makes a handler
@@ -110,8 +110,8 @@ var codePatches = []codePatch{
 	// (the Metal one does), which ends backboardd at the app-to-home zoom. The not-found
 	// branch adds it instead (mov x0, x21; mov x1, x20; bl Context::add_surface; b found).
 	// Harmless where Metal runs: only a surface that used to assert goes this way.
-	//{addr: 0x18434F8C4, sum: "f783863af5fa4cb48aa0e3fcba49ef2d8018c10b258a43a90c3eccf467d8e7c6",
-		//words: []uint32{0xAA1503E0, 0xAA1403E1, 0x9402997F, branch(0x18434F8D0, 0x18434F8FC)}},
+	{addr: 0x18434F8C4, sum: "f783863af5fa4cb48aa0e3fcba49ef2d8018c10b258a43a90c3eccf467d8e7c6",
+		words: []uint32{0xAA1503E0, 0xAA1403E1, 0x9402997F, branch(0x18434F8D0, 0x18434F8FC)}},
 	// NeutrinoCore: -[NUDevice_iOS _newRendererWithOptions:error:] asserts "Software renderer
 	// is unsupported" without a Metal device (SBRendererService: black wallpaper; widget
 	// renderers). Its failing branch returns [[NUSoftwareRenderer alloc] initWithOptions:]
