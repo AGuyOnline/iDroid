@@ -102,7 +102,7 @@ func (r *Reader) segment(index int) *pending {
 
 	d := r.decoders.Get().(*segmentDecoder)
 	job := r.segments[index]
-	p.data, p.err = d.decrypt(r.source, job, r.root.Compression, r.root.Checksum)
+	p.data, p.err = d.decrypt(r.source, job, r.root.Compression, None)
 
 	r.mu.Lock()
 	if p.err == nil {
