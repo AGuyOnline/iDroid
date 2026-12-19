@@ -110,8 +110,8 @@ var codePatches = []codePatch{
 	// (the Metal one does), which ends backboardd at the app-to-home zoom. The not-found
 	// branch adds it instead (mov x0, x21; mov x1, x20; bl Context::add_surface; b found).
 	// Harmless where Metal runs: only a surface that used to assert goes this way.
-	{addr: 0x18434F8C4, sum: "f783863af5fa4cb48aa0e3fcba49ef2d8018c10b258a43a90c3eccf467d8e7c6",
-		words: []uint32{0xAA1503E0, 0xAA1403E1, 0x9402997F, branch(0x18434F8D0, 0x18434F8FC)}},
+	//{addr: 0x18434F8C4, sum: "f783863af5fa4cb48aa0e3fcba49ef2d8018c10b258a43a90c3eccf467d8e7c6",
+		//words: []uint32{0xAA1503E0, 0xAA1403E1, 0x9402997F, branch(0x18434F8D0, 0x18434F8FC)}},
 	// NeutrinoCore: -[NUDevice_iOS _newRendererWithOptions:error:] asserts "Software renderer
 	// is unsupported" without a Metal device (SBRendererService: black wallpaper; widget
 	// renderers). Its failing branch returns [[NUSoftwareRenderer alloc] initWithOptions:]
