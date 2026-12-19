@@ -46,16 +46,16 @@ enum Device {
     PAD("iPad14,1", "iPad mini (6th generation)", "iPad", "iPadOS", "27.2.1", "24B156", "pad",
             "https://updates.cdn-apple.com/2026FallFCS/3817acb0-03ca-45b0-9e74-e37622c5d7a6/"
                     + "iPad_Fall_2021_27.2.1_24B156_Restore.ipsw",
-            11076975641L,
+            13021336589L,
             new String[] {
-                    "Firmware/all_flash/DeviceTree.j310ap.im4p",
-                    "141-08824-252.dmg",
-                    "141-09336-234.dmg.aea",
-                    "141-10472-224.dmg.aea"
+                    "Firmware/all_flash/DeviceTree.n301ap.im4p",
+                    "141-17700-174.dmg",
+                    "141-17541-174.dmg.aea",
+                    "141-17569-169.dmg.aea"
             },
             // The ZIP stores 40094 bytes for the tree. fwprep checks its 40079 bytes after inflation.
             // The App cryptex is the phone's image, stored in 8965061 bytes here too.
-            new long[] {40094L, 8965061L, 2415919104L, 8053063680L},
+            new long[] {47094L, 8965061L, 222298112L, 12348030976L},
             new long[] {14_487_942_246L, 6_388_701_698L, 10_000_000L, 10_000_000L, 300_000_000L},
             50_000_000_000L, 1488f / 2266f, 1488),
     /** MacBook Air (M1, J313AP). Universal macOS 27.2.1 (26B131) IPSW with OS and App cryptexes. */
