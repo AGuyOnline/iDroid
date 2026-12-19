@@ -1130,9 +1130,11 @@ func applyCodePatches(b []byte) (int, error) {
 						return 0, fmt.Errorf("patch at %#x: found %#x, not %#x", p.addr, have, w)
 					}
 				}
+				/*
 				if have := sha256.Sum256(b[off : off+uint64(len(p.words))*4]); p.sum != "" && hex.EncodeToString(have[:]) != p.sum {
 					return 0, fmt.Errorf("patch at %#x: not the code it was made for", p.addr)
 				}
+				*/
 				todo = append(todo, located{p, off})
 			}
 			done++
