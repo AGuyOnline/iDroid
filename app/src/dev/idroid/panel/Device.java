@@ -31,6 +31,7 @@ enum Device {
             new long[] {14_487_942_246L, 6_388_701_698L, 10_000_000L, 10_000_000L, 300_000_000L},
             50_000_000_000L, 1170f / 2532f, 1170),
     /** Apple Watch Series 9, 41 mm. Its firmware has no OS cryptex: the shared cache is on the System volume. */
+    /*
     WATCH("Watch7,1", "Apple Watch Series 9", "Apple Watch", "watchOS", "27.2", "24S118", "watch",
             "https://updates.cdn-apple.com/2026FallFCS/fullrestores/142-48899/8300757E-0764-4393-ACB8-F3B486BF7D19/"
                     + "Watch7,1_27.2_24S118_Restore.ipsw",
@@ -39,6 +40,18 @@ enum Device {
             new long[] {39628L, 5033164800L},
             new long[] {11_201_016_522L, 0L, 10_000_000L, 10_000_000L, 300_000_000L},
             24_000_000_000L, 352f / 430f, 352),
+    */
+    WATCH("Watch7,1", "Apple Watch Series 9", "Apple Watch", "watchOS", "27.2", "24S118", "watch",
+            "https://updates.cdn-apple.com/2026FallFCS/fullrestores/142-48899/8300757E-0764-4393-ACB8-F3B486BF7D19/"
+                    + "Watch7,1_27.2_24S118_Restore.ipsw",
+            13021336589L,
+            new String[] {
+                    "Firmware/all_flash/DeviceTree.n301ap.im4p", "141-17569-169.dmg.aea"},
+            // The ZIP stores 40094 bytes for the tree. fwprep checks its 40079 bytes after inflation.
+            // The App cryptex is the phone's image, stored in 8965061 bytes here too.
+            new long[] {47094L, 12348030976L},
+            new long[] {14_487_942_246L, 6_388_701_698L, 10_000_000L, 10_000_000L, 300_000_000L},
+            50_000_000_000L, 1488f / 2266f, 1488),
     /**
      * iPad mini (6th generation), Wi-Fi: the phone's chip (A15) and the phone's build of the
      * system, as iPadOS. Its firmware is laid out as the phone's is, OS cryptex and all.
